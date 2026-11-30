@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-ink: #0a0a0a;
+  --color-body: #3f3f46;
+  --color-muted: #71717a;
+  --color-faint: #a1a1aa;
+  --color-canvas: #fafafa;
+  --color-surface: #ffffff;
+  --color-line: #ebebeb;
+  --color-line-strong: #d9d9d9;
+  --color-subtle: #f4f4f5;
+  --color-accent: #0070f3;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--color-canvas); color: var(--color-body); font-family: var(--font-sans); font-size: 14px; font-feature-settings: 'ss01'; }
+@layer base {
+  h1, h2, h3 { color: var(--color-ink); letter-spacing: -0.02em; }
+}
+button, [role='button'], summary { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 6px; }
+
+@layer components {
+  .input {
+    width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--color-line-strong); border-radius: 6px;
+    background: #fff; color: var(--color-ink); font-size: 14px; transition: border-color .15s, box-shadow .15s;
+  }
+  textarea.input { height: auto; min-height: 76px; padding: 8px 10px; resize: vertical; }
+  select.input { padding-right: 28px; }
+  .input:hover { border-color: #b4b4b4; }
+  .input:focus { outline: none; border-color: #8f8f8f; box-shadow: 0 0 0 3px rgb(0 0 0 / 0.06); }
+  .input::placeholder { color: var(--color-faint); }
+  .input[aria-invalid='true'] { border-color: #e5484d; }
+  .input[aria-invalid='true']:focus { box-shadow: 0 0 0 3px rgb(229 72 77 / 0.15); }
+
+  .table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  .table th { text-align: left; font-weight: 500; font-size: 12px; color: var(--color-muted); padding: 9px 16px; background: #fafafa; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+  .table td { padding: 11px 16px; border-bottom: 1px solid var(--color-line); vertical-align: middle; }
+  .table tr:last-child td { border-bottom: 0; }
+  .table tbody tr:hover td { background: #fcfcfc; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
