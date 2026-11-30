@@ -10,11 +10,11 @@ import { markClassAttendanceAction } from '@/app/actions';
 import type { StudentStatus } from '@/lib/db/schema';
 
 const OPTIONS: { value: StudentStatus; short: string; label: string; on: string }[] = [
-  { value: 'present', short: 'P', label: 'Present', on: 'bg-[#0a7d4b] text-white border-[#0a7d4b]' },
-  { value: 'absent', short: 'A', label: 'Absent', on: 'bg-[#e5484d] text-white border-[#e5484d]' },
-  { value: 'late', short: 'L', label: 'Late', on: 'bg-[#f5a524] text-white border-[#f5a524]' },
-  { value: 'half_day', short: 'H', label: 'Half day', on: 'bg-[#0070f3] text-white border-[#0070f3]' },
-  { value: 'leave', short: 'LV', label: 'Leave', on: 'bg-[#8e4ec6] text-white border-[#8e4ec6]' },
+  { value: 'present', short: 'P', label: 'Present', on: 'bg-[#ecfdf3] text-[#067647] border-[#75e0a7]' },
+  { value: 'absent', short: 'A', label: 'Absent', on: 'bg-[#fef3f2] text-[#b42318] border-[#fda29b]' },
+  { value: 'late', short: 'L', label: 'Late', on: 'bg-[#fffaeb] text-[#b54708] border-[#fec84b]' },
+  { value: 'half_day', short: 'H', label: 'Half day', on: 'bg-[#eff8ff] text-[#175cd3] border-[#84caff]' },
+  { value: 'leave', short: 'LV', label: 'Leave', on: 'bg-[#f4f3ff] text-[#5925dc] border-[#bdb4fe]' },
 ];
 
 type Row = { id: number; name: string; rollNo: number | null; admissionNo: string; status: StudentStatus | null; remark: string | null; onLeave: boolean };
@@ -59,7 +59,7 @@ export function Register({ classId, date, rows, readOnly }: { classId: number; d
                   <Avatar name={r.name} size="sm" />
                   <span className="min-w-0">
                     <span className="block truncate font-medium text-ink">{r.name}</span>
-                    {r.onLeave && <span className="block text-[11.5px] text-[#8e4ec6]">On approved leave</span>}
+                    {r.onLeave && <span className="block text-[11.5px] text-[#6938ef]">On approved leave</span>}
                   </span>
                 </span>
                 <div role="radiogroup" aria-label={`Status for ${r.name}`} className="flex gap-1">

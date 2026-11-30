@@ -11,15 +11,16 @@ import { studentHistory } from '@/lib/services/attendance';
 import { studentRangeReport } from '@/lib/services/reports';
 import { getSettings } from '@/lib/services/settings';
 import { calendarFor } from '@/lib/services/calendar';
-import { addDays, formatDate, formatDayShort, startOfMonth, todayIST } from '@/lib/dates';
+import { addDays, endOfMonth, formatDate, formatDayShort, startOfMonth, todayIST } from '@/lib/dates';
+import { MonthCalendar, monthOf, type CalDay, type CalTone } from '@/components/calendar/MonthCalendar';
 import { Avatar, Badge, Card, DL, LinkButton, PageHeader, Stat, TableCard, phoneFmt } from '@/components/ui';
 import { StudentStatusBadge } from '@/components/status';
 import { StudentDialog } from '@/components/forms/StudentForm';
 import { ConfirmButton } from '@/components/Modal';
 import { setStudentActiveAction } from '@/app/actions';
 
-export default async function StudentPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+export default async function StudentPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ month?: string }> }) {
+  const [{ id }, sp] = await Promise.all([params, searchParams]);
   const user = await requireUser();
   const actor = actorOf(user);
   const db = await getDb();
@@ -38,14 +39,23 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
     studentRangeReport(db, { from: startOfMonth(today), to: today, studentIds: [s.id] }),
     studentRangeReport(db, { from: yearFrom, to: today, studentIds: [s.id] }),
     studentHistory(db, s.id, addDays(today, -59), today),
-    calendarFor(db, addDays(today, -59), today),
+    calendarFor(db, `${monthOf(sp.month, today)}-01`, endOfMonth(`${monthOf(sp.month, today)}-01`)),
     isManager(actor) ? listClasses(db) : Promise.resolve([]),
     isManager(actor) ? listParents(db) : Promise.resolve([]),
   ]);
-  const byDate = new Map(history.map((h) => [h.date, h]));
+  const calMonth = monthOf(sp.month, today);
+  const monthHist = await studentHistory(db, s.id, `${calMonth}-01`, endOfMonth(`${calMonth}-01`));
+  const byDate = new Map(monthHist.map((h) => [h.date, h]));
+  const STATUS_TONE: Record<string, [CalTone, string]> = { present: ['green', 'Present'], absent: ['red', 'Absent'], late: ['amber', 'Late'], half_day: ['blue', 'Half day'], leave: ['violet', 'Leave'] };
+  const calDays: Record<string, CalDay> = {};
+  for (const d of cal.days) {
+    const h = byDate.get(d.date);
+    calDays[d.date] = h ? { tone: STATUS_TONE[h.status][0], label: STATUS_TONE[h.status][1], title: h.remark ?? undefined }
+      : !d.working ? { tone: d.reason === 'Weekly off' ? 'off' : 'rose', label: d.reason === 'Weekly off' ? null : d.reason }
+        : { tone: 'gray', label: d.date <= today ? 'Not marked' : null };
+  }
   const cls = r.className ? className({ name: r.className, section: r.section ?? '' }) : null;
   const recent = [...history].reverse().filter((h) => h.status !== 'present').slice(0, 10);
-  const FILL = { present: '#0a7d4b', late: '#f5a524', half_day: '#0070f3', leave: '#8e4ec6', absent: '#e5484d' } as const;
 
   return (
     <>
@@ -71,19 +81,9 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
-        <Card title="Last 60 days" className="lg:col-span-2">
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(22px,1fr))] gap-1.5">
-            {cal.days.map((d) => {
-              const h = byDate.get(d.date);
-              return <span key={d.date} title={`${formatDayShort(d.date)} · ${!d.working ? d.reason : h?.status.replace('_', ' ') ?? 'Not marked'}`}
-                className={`aspect-square rounded border ${!d.working ? 'border-dashed border-line bg-canvas' : 'border-line bg-white'}`}
-                style={h ? { background: FILL[h.status], borderColor: FILL[h.status] } : undefined} />;
-            })}
-          </div>
-          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-muted">
-            {Object.entries(FILL).map(([k, c]) => <span key={k} className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm" style={{ background: c }} />{k.replace('_', ' ').replace(/^./, (x) => x.toUpperCase())}</span>)}
-            <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm border border-dashed border-line-strong" />No school</span>
-          </div>
+        <Card title="Attendance calendar" className="lg:col-span-2">
+          <MonthCalendar month={calMonth} today={today} days={calDays} href={(m) => `/students/${s.id}?month=${m}`}
+            legend={[{ tone: 'green', label: 'Present' }, { tone: 'amber', label: 'Late' }, { tone: 'blue', label: 'Half day' }, { tone: 'violet', label: 'Leave' }, { tone: 'red', label: 'Absent' }, { tone: 'rose', label: 'Holiday' }, { tone: 'off', label: 'Weekly off' }]} />
         </Card>
         <Card title="Details">
           <DL cols={1} items={[

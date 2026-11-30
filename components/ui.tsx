@@ -36,11 +36,25 @@ export function Card({ title, description, actions, children, className, padded 
   );
 }
 
-export function Stat({ label, value, hint, tone }: { label: string; value: React.ReactNode; hint?: React.ReactNode; tone?: 'good' | 'bad' | 'warn' }) {
+export type Accent = 'blue' | 'green' | 'amber' | 'violet' | 'rose' | 'sky' | 'gray';
+const ACCENT: Record<Accent, string> = {
+  blue: 'bg-[#eff8ff] text-[#2e90fa] ring-[#d1e9ff]',
+  green: 'bg-[#ecfdf3] text-[#12b76a] ring-[#d1fadf]',
+  amber: 'bg-[#fffaeb] text-[#f79009] ring-[#fef0c7]',
+  violet: 'bg-[#f4f3ff] text-[#7a5af8] ring-[#e9e5ff]',
+  rose: 'bg-[#fff1f3] text-[#f63d68] ring-[#ffe4e8]',
+  sky: 'bg-[#f0f9ff] text-[#0ba5ec] ring-[#e0f2fe]',
+  gray: 'bg-subtle text-muted ring-line',
+};
+
+export function Stat({ label, value, hint, tone, icon, accent = 'gray' }: { label: string; value: React.ReactNode; hint?: React.ReactNode; tone?: 'good' | 'bad' | 'warn'; icon?: React.ReactNode; accent?: Accent }) {
   return (
     <div className="rounded-lg border border-line bg-surface p-5">
-      <p className="text-[13px] text-muted">{label}</p>
-      <p className={clsx('num mt-2 text-[28px] font-semibold leading-none tracking-tight', tone === 'good' ? 'text-[#0a7d4b]' : tone === 'bad' ? 'text-[#d93036]' : tone === 'warn' ? 'text-[#b45309]' : 'text-ink')}>{value}</p>
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-[13px] text-muted">{label}</p>
+        {icon && <span className={clsx('grid size-8 shrink-0 place-items-center rounded-lg ring-1 ring-inset [&>svg]:size-4', ACCENT[accent])}>{icon}</span>}
+      </div>
+      <p className={clsx('num mt-2 text-[28px] font-semibold leading-none tracking-tight', tone === 'good' ? 'text-[#067647]' : tone === 'bad' ? 'text-[#d92d20]' : tone === 'warn' ? 'text-[#b54708]' : 'text-ink')}>{value}</p>
       {hint && <p className="mt-2 text-[12.5px] text-muted">{hint}</p>}
     </div>
   );
@@ -50,14 +64,15 @@ export function LinkButton({ href, variant = 'primary', size = 'md', children, c
   return <Link href={href} className={clsx(btnClass(variant, size), className)} {...rest}>{children}</Link>;
 }
 
-export type Tone = 'gray' | 'green' | 'red' | 'amber' | 'blue' | 'violet';
+export type Tone = 'gray' | 'green' | 'red' | 'amber' | 'blue' | 'violet' | 'rose';
 const TONE: Record<Tone, string> = {
-  gray: 'bg-subtle text-body border-line',
-  green: 'bg-[#ecfdf3] text-[#0a7d4b] border-[#cdeedb]',
-  red: 'bg-[#fff1f1] text-[#d93036] border-[#fbd5d6]',
-  amber: 'bg-[#fffbeb] text-[#a35200] border-[#fbe5b6]',
-  blue: 'bg-[#f0f7ff] text-[#0060d1] border-[#cfe3fd]',
-  violet: 'bg-[#f7f3ff] text-[#6e3ad6] border-[#e3d7fc]',
+  gray: 'bg-[#f9fafb] text-[#475467] border-[#eaecf0]',
+  green: 'bg-[#ecfdf3] text-[#067647] border-[#d1fadf]',
+  red: 'bg-[#fef3f2] text-[#b42318] border-[#fee4e2]',
+  amber: 'bg-[#fffaeb] text-[#b54708] border-[#fef0c7]',
+  blue: 'bg-[#eff8ff] text-[#175cd3] border-[#d1e9ff]',
+  violet: 'bg-[#f4f3ff] text-[#5925dc] border-[#e9e5ff]',
+  rose: 'bg-[#fff1f3] text-[#c01048] border-[#ffe4e8]',
 };
 
 export function Badge({ tone = 'gray', children, dot }: { tone?: Tone; children: React.ReactNode; dot?: boolean }) {
@@ -128,9 +143,9 @@ export function Pct({ value, threshold }: { value: number | null; threshold?: nu
   return (
     <span className="inline-flex items-center gap-2">
       <span className="h-1.5 w-14 overflow-hidden rounded-full bg-subtle">
-        <span className={clsx('block h-full rounded-full', low ? 'bg-[#e5484d]' : value >= 90 ? 'bg-[#0a7d4b]' : 'bg-ink')} style={{ width: `${Math.min(100, value)}%` }} />
+        <span className={clsx('block h-full rounded-full', low ? 'bg-[#f97066]' : value >= 90 ? 'bg-[#32d583]' : 'bg-[#53b1fd]')} style={{ width: `${Math.min(100, value)}%` }} />
       </span>
-      <span className={clsx('num text-[13px] font-medium', low ? 'text-[#d93036]' : 'text-ink')}>{value}%</span>
+      <span className={clsx('num text-[13px] font-medium', low ? 'text-[#d92d20]' : 'text-ink')}>{value}%</span>
     </span>
   );
 }

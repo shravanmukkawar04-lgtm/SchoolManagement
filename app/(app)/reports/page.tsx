@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { Download } from 'lucide-react';
+import { ClipboardList, Download, Plane, UserCheck, UserX } from 'lucide-react';
 import { actorOf, requireUser } from '@/lib/auth/current';
 import { getDb } from '@/lib/db';
 import { getSettings } from '@/lib/services/settings';
@@ -66,8 +66,8 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         return (
           <>
             <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-              <Stat label="Present (incl. late)" value={t.p} /><Stat label="Absent" value={t.ab} tone={t.ab ? 'bad' : undefined} />
-              <Stat label="On leave" value={t.l} /><Stat label="Registers taken" value={`${t.m}/${out.rows.length}`} />
+              <Stat label="Present (incl. late)" icon={<UserCheck />} accent="green" value={t.p} /><Stat label="Absent" icon={<UserX />} accent="rose" value={t.ab} tone={t.ab ? 'bad' : undefined} />
+              <Stat label="On leave" icon={<Plane />} accent="violet" value={t.l} /><Stat label="Registers taken" icon={<ClipboardList />} accent="blue" value={`${t.m}/${out.rows.length}`} />
             </div>
             <TableCard title={formatDate(r.date)}>
               {out.rows.length === 0 ? <Empty title="No classes" /> : (

@@ -60,7 +60,7 @@ export function ActionForm({ action, children, className, resetOnSuccess = false
           <div role="alert" data-testid="form-error" className="mb-4 rounded-md border border-[#fbd5d6] bg-[#fff1f1] px-3 py-2.5 text-[13px] text-[#c4262c]">{state.error}</div>
         )}
         {state?.ok && state.message && (
-          <div role="status" className="mb-4 rounded-md border border-[#cdeedb] bg-[#ecfdf3] px-3 py-2.5 text-[13px] text-[#0a7d4b]">{state.message}</div>
+          <div role="status" className="mb-4 rounded-md border border-[#d1fadf] bg-[#ecfdf3] px-3 py-2.5 text-[13px] text-[#067647]">{state.message}</div>
         )}
         {children}
       </FormCtx.Provider>

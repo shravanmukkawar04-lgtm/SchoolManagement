@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, CalendarRange, Check } from 'lucide-react';
+import { ArrowRight, CalendarRange, Check, ClipboardCheck, GraduationCap, Hourglass, UserRoundCheck } from 'lucide-react';
 import { actorOf, requireUser } from '@/lib/auth/current';
 import { getDb, type DB } from '@/lib/db';
 import { addDays, formatDate, formatDayShort, formatTime, isoWeekday, startOfMonth, todayIST } from '@/lib/dates';
@@ -77,10 +77,10 @@ async function ManagerView({ db, actor, s, today }: { db: DB; actor: Actor; s: S
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <Stat label="Students" value={students.length} hint={`${classes.length} classes`} />
-        <Stat label="Attendance today" value={pctToday === null ? '—' : `${pctToday}%`} hint={`${marked.length} of ${classes.filter((c) => c.strength > 0).length} classes marked`} tone={pctToday !== null && pctToday < s.minAttendancePct ? 'bad' : undefined} />
-        <Stat label="Staff present" value={`${(st.present ?? 0) + (st.late ?? 0) + (st.half_day ?? 0)}/${staffReg.rows.length}`} hint={`${st.late ?? 0} late · ${st.on_leave ?? 0} on leave`} />
-        <Stat label="Pending leave" value={decide.length} hint={<Link href="/leaves?status=pending" className="hover:text-ink">Review requests →</Link>} tone={decide.length ? 'warn' : undefined} />
+        <Stat label="Students" icon={<GraduationCap />} accent="blue" value={students.length} hint={`${classes.length} classes`} />
+        <Stat label="Attendance today" icon={<ClipboardCheck />} accent="green" value={pctToday === null ? '—' : `${pctToday}%`} hint={`${marked.length} of ${classes.filter((c) => c.strength > 0).length} classes marked`} tone={pctToday !== null && pctToday < s.minAttendancePct ? 'bad' : undefined} />
+        <Stat label="Staff present" icon={<UserRoundCheck />} accent="violet" value={`${(st.present ?? 0) + (st.late ?? 0) + (st.half_day ?? 0)}/${staffReg.rows.length}`} hint={`${st.late ?? 0} late · ${st.on_leave ?? 0} on leave`} />
+        <Stat label="Pending leave" icon={<Hourglass />} accent="amber" value={decide.length} hint={<Link href="/leaves?status=pending" className="hover:text-ink">Review requests →</Link>} tone={decide.length ? 'warn' : undefined} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -106,7 +106,7 @@ async function ManagerView({ db, actor, s, today }: { db: DB; actor: Actor; s: S
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title="Registers not taken today" padded={false} actions={<Link href="/attendance" className="text-[13px] text-muted hover:text-ink">Open register</Link>}>
           {notMarked.length === 0 ? (
-            <div className="flex items-center gap-2 px-5 py-8 text-[13px] text-muted"><Check className="size-4 text-[#0a7d4b]" /> Every class has been marked.</div>
+            <div className="flex items-center gap-2 px-5 py-8 text-[13px] text-muted"><Check className="size-4 text-[#12b76a]" /> Every class has been marked.</div>
           ) : (
             <ul className="divide-y divide-line">
               {notMarked.slice(0, 6).map((c) => (
@@ -246,7 +246,7 @@ async function ParentView({ db, actor, s, today }: { db: DB; actor: Actor; s: Se
               {cal.days.map((d) => {
                 const st = byDate.get(d.date);
                 const color = !d.working ? 'bg-canvas border-dashed' : st ? '' : 'bg-white';
-                const fill = st ? { present: '#0a7d4b', late: '#f5a524', half_day: '#0070f3', leave: '#8e4ec6', absent: '#e5484d' }[st] : undefined;
+                const fill = st ? { present: '#6ce9a6', late: '#fec84b', half_day: '#84caff', leave: '#bdb4fe', absent: '#fda29b' }[st] : undefined;
                 return <span key={d.date} title={`${formatDayShort(d.date)} · ${!d.working ? d.reason : st ?? 'Not marked'}`} className={`size-6 rounded border border-line ${color}`} style={fill ? { background: fill, borderColor: fill } : undefined} />;
               })}
             </div>

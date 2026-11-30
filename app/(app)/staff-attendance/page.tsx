@@ -6,6 +6,7 @@ import { myStaffToday, staffHistory, staffRegister } from '@/lib/services/attend
 import { isWorkingDay } from '@/lib/services/calendar';
 import { staffRangeReport } from '@/lib/services/reports';
 import { addDays, formatDate, formatDayShort, formatTime, isValidDate, startOfMonth, todayIST } from '@/lib/dates';
+import { CalendarOff, Clock, LogIn, Plane, SunMedium, UserX } from 'lucide-react';
 import { Badge, Card, Empty, PageHeader, Stat, TableCard } from '@/components/ui';
 import { StaffStatusBadge } from '@/components/status';
 import { CheckIn } from '@/components/attendance/CheckIn';
@@ -40,7 +41,7 @@ export default async function StaffAttendancePage({ searchParams }: { searchPara
         <PageHeader title="My attendance" subtitle="Check in when you arrive and check out when you leave" />
         {mine}
         <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <Stat label="This month" value={month?.pct == null ? '—' : `${month.pct}%`} />
+          <Stat label="This month" icon={<CalendarOff />} accent="blue" value={month?.pct == null ? '—' : `${month.pct}%`} />
           <Stat label="Days present" value={(month?.present ?? 0) + (month?.late ?? 0)} />
           <Stat label="Late" value={month?.late ?? 0} />
           <Stat label="On leave" value={month?.leave ?? 0} />
@@ -65,11 +66,11 @@ export default async function StaffAttendancePage({ searchParams }: { searchPara
       <PageHeader title="Staff attendance" subtitle="Check-in, check-out and leave for every staff member" actions={<DatePicker value={date} max={today} />} />
       {mine}
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-5">
-        <Stat label="Present" value={c.present ?? 0} />
-        <Stat label="Late" value={c.late ?? 0} tone={c.late ? 'warn' : undefined} />
-        <Stat label="Half day" value={c.half_day ?? 0} />
-        <Stat label="On leave" value={c.on_leave ?? 0} />
-        <Stat label="Absent / not marked" value={(c.absent ?? 0) + (c.none ?? 0)} tone={(c.absent ?? 0) + (c.none ?? 0) ? 'bad' : undefined} />
+        <Stat label="Present" icon={<LogIn />} accent="green" value={c.present ?? 0} />
+        <Stat label="Late" icon={<Clock />} accent="amber" value={c.late ?? 0} tone={c.late ? 'warn' : undefined} />
+        <Stat label="Half day" icon={<SunMedium />} accent="blue" value={c.half_day ?? 0} />
+        <Stat label="On leave" icon={<Plane />} accent="violet" value={c.on_leave ?? 0} />
+        <Stat label="Absent / not marked" icon={<UserX />} accent="rose" value={(c.absent ?? 0) + (c.none ?? 0)} tone={(c.absent ?? 0) + (c.none ?? 0) ? 'bad' : undefined} />
       </div>
       <div className="mb-3 flex items-center gap-2">
         <h2 className="text-[16px] font-semibold">{formatDate(date)}</h2>

@@ -7,14 +7,14 @@ export function TrendBars({ data, threshold }: { data: { date: string; pct: numb
     <div>
       <div className="relative flex h-40 items-end gap-1.5">
         {threshold !== undefined && (
-          <div className="pointer-events-none absolute inset-x-0 z-[1] border-t border-dashed border-[#e5484d]" style={{ bottom: `${threshold}%` }}>
+          <div className="pointer-events-none absolute inset-x-0 z-[1] border-t border-dashed border-[#f97066]" style={{ bottom: `${threshold}%` }}>
             <span className="absolute -top-4 right-0 text-[10.5px] text-[#d93036]">{threshold}%</span>
           </div>
         )}
         {data.map((d) => (
-          <div key={d.date} className="group relative flex h-full flex-1 items-end rounded-[3px] bg-subtle">
+          <div key={d.date} className="group relative flex h-full flex-1 items-end rounded-[4px] bg-[#f5f8ff]">
             {d.pct !== null && (
-              <div className={`w-full rounded-[3px] ${threshold !== undefined && d.pct < threshold ? 'bg-[#e5484d]' : 'bg-ink'} transition-opacity group-hover:opacity-80`} style={{ height: `${Math.max(2, d.pct)}%` }} />
+              <div className={`w-full rounded-[4px] ${threshold !== undefined && d.pct < threshold ? 'bg-[#fda29b]' : 'bg-gradient-to-t from-[#84adff] to-[#b2ccff]'} transition-opacity group-hover:opacity-80`} style={{ height: `${Math.max(2, d.pct)}%` }} />
             )}
             <div className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[11.5px] text-white group-hover:block">
               {formatDayShort(d.date)} · {d.pct === null ? 'Not taken' : `${d.pct}%`}
@@ -49,4 +49,4 @@ export function StackBar({ parts }: { parts: { label: string; value: number; col
   );
 }
 
-export const STATUS_COLORS = { present: '#0a7d4b', late: '#f5a524', halfDay: '#0070f3', leave: '#8e4ec6', absent: '#e5484d', notMarked: '#d4d4d8' };
+export const STATUS_COLORS = { present: '#32d583', late: '#fdb022', halfDay: '#53b1fd', leave: '#9b8afb', absent: '#f97066', notMarked: '#e4e7ec' };
