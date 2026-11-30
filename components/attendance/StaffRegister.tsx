@@ -24,7 +24,32 @@ export function StaffRegister({ date, rows }: { date: string; rows: Row[] }) {
       <input type="hidden" name="date" value={date} />
       <input type="hidden" name="entries" value={entries} />
       <div className="overflow-hidden rounded-lg border border-line bg-white">
-        <div className="overflow-x-auto">
+        {/* Phones: one card per person */}
+        <ul className="divide-y divide-line sm:hidden">
+          {rows.map((r) => {
+            const v = state.get(r.id)!;
+            const noTimes = v.status === 'absent' || v.status === 'on_leave';
+            return (
+              <li key={r.id} className="space-y-2.5 px-4 py-3.5">
+                <span className="flex items-center gap-2.5">
+                  <Avatar name={r.name} size="sm" />
+                  <span className="min-w-0"><span className="block truncate font-medium text-ink">{r.name}</span><span className="block truncate text-[12px] text-muted">{r.designation}{r.onLeave ? ' · approved leave' : ''}</span></span>
+                </span>
+                <select aria-label={`Status for ${r.name}`} value={v.status ?? ''} onChange={(e) => set(r.id, { status: (e.target.value || null) as StaffStatus | null })} className={clsx('input', !v.status && 'text-faint')}>
+                  <option value="">Not marked</option>
+                  {OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                </select>
+                {!noTimes && (
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="text-[12px] text-muted">Check-in<input type="time" value={v.checkIn} onChange={(e) => set(r.id, { checkIn: e.target.value })} className="input mt-1" /></label>
+                    <label className="text-[12px] text-muted">Check-out<input type="time" value={v.checkOut} onChange={(e) => set(r.id, { checkOut: e.target.value })} className="input mt-1" /></label>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <div className="hidden overflow-x-auto sm:block">
           <table className="table">
             <thead><tr><th>Staff member</th><th>Status</th><th>Check-in</th><th>Check-out</th></tr></thead>
             <tbody>{rows.map((r) => {
@@ -52,7 +77,7 @@ export function StaffRegister({ date, rows }: { date: string; rows: Row[] }) {
             })}</tbody>
           </table>
         </div>
-        <div className="flex items-center justify-between gap-3 border-t border-line bg-canvas px-5 py-3">
+        <div className="pb-safe sticky bottom-0 z-[5] flex items-center justify-between gap-3 border-t border-line bg-canvas/95 px-4 py-3 backdrop-blur sm:static sm:px-5">
           <p className="text-[12.5px] text-muted">{unmarked ? `${unmarked} not marked — they are left as they are` : 'Everyone marked'}</p>
           <Submit pendingText="Saving…">Save</Submit>
         </div>

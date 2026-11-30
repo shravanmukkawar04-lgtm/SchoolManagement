@@ -53,7 +53,7 @@ export function MonthCalendar({ month, today, days, href, legend, compact }: {
           <Link href={href(shiftMonth(month, 1))} aria-label="Next month" className={nav} scroll={false}><ChevronRight className="size-4" /></Link>
         </div>
       </div>
-      <div className="grid grid-cols-7 gap-1.5">
+      <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
         {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <div key={d} className="pb-1 text-center text-[11.5px] font-medium text-faint">{d}</div>)}
         {cells.map((date) => {
           const inMonth = date.slice(0, 7) === month;
@@ -62,13 +62,13 @@ export function MonthCalendar({ month, today, days, href, legend, compact }: {
           const isToday = date === today;
           return (
             <div key={date} title={info?.title ?? info?.label ?? undefined}
-              className={clsx('relative flex flex-col rounded-lg border p-1.5 transition-colors', compact ? 'h-14' : 'h-[76px] sm:p-2',
+              className={clsx('relative flex flex-col rounded-lg border p-1.5 transition-colors', compact ? 'h-14' : 'h-12 sm:h-[76px] sm:p-2',
                 inMonth ? t.cell : 'border-transparent bg-transparent', isToday && 'ring-2 ring-[#84adff] ring-offset-1')}>
               <span className={clsx('num text-[12.5px] font-medium', !inMonth ? 'text-line-strong' : isToday ? 'text-[#175cd3]' : 'text-ink')}>{Number(date.slice(8))}</span>
               {inMonth && info?.label && (
                 <span className={clsx('mt-auto flex items-center gap-1 truncate text-[11px] font-medium', t.text)}>
-                  <span className={clsx('size-1.5 shrink-0 rounded-full', t.dot)} />
-                  <span className="truncate">{info.label}</span>
+                  <span className={clsx('size-2 shrink-0 rounded-full sm:size-1.5', t.dot)} />
+                  <span className="hidden truncate sm:inline">{info.label}</span>
                 </span>
               )}
             </div>

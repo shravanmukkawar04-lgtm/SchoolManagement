@@ -63,7 +63,7 @@ export function Nav({ role, pendingLeaves, staffLinked }: { role: Role; pendingL
                 const badge = href === '/leaves' && pendingLeaves > 0 ? pendingLeaves : null;
                 return (
                   <Link key={href} href={href} aria-current={active ? 'page' : undefined}
-                    className={clsx('flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13.5px] transition-colors',
+                    className={clsx('flex h-10 items-center gap-2.5 rounded-md px-2.5 text-[14px] transition-colors lg:h-8 lg:text-[13.5px]',
                       active ? 'bg-subtle font-medium text-ink' : 'text-muted hover:bg-subtle/70 hover:text-ink')}>
                     <Icon className="size-4" strokeWidth={1.75} />
                     <span className="flex-1">{label === 'Staff attendance' && role === 'teacher' ? 'My attendance' : label}</span>

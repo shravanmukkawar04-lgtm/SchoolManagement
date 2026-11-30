@@ -50,6 +50,13 @@ button:disabled { cursor: not-allowed; }
   .num { font-variant-numeric: tabular-nums; }
 }
 
+/* Phones: 16px fields stop iOS from zooming in on focus; table cells stay on one line and the card scrolls sideways. */
+@media (max-width: 639px) {
+  .input { font-size: 16px; height: 40px; }
+  .table th, .table td { white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+}
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+
 @media print {
   .no-print { display: none !important; }
   body { background: #fff; }

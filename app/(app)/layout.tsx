@@ -44,11 +44,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="min-h-screen lg:pl-60">
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r border-line bg-white p-3 lg:flex">{sidebar}</aside>
-      <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b border-line bg-white/80 px-4 backdrop-blur-md lg:hidden">
+      <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b border-line bg-white/80 px-4 backdrop-blur-md [box-sizing:content-box] [padding-top:env(safe-area-inset-top)] lg:hidden">
         <MobileNav><div className="flex h-full flex-col">{sidebar}</div></MobileNav>
         <span className="truncate text-[14px] font-semibold text-ink">{s.schoolName}</span>
       </header>
-      <main className="mx-auto max-w-[1200px] px-4 py-8 sm:px-8 lg:py-10">{children}</main>
+      <main className="mx-auto max-w-[1200px] px-4 pb-10 pt-6 sm:px-8 sm:py-8 lg:py-10">{children}</main>
     </div>
   );
 }

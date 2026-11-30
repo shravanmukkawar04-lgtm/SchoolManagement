@@ -39,7 +39,33 @@ export default async function LeavesPage({ searchParams }: { searchParams: Promi
         </div>
       )}
       <TableCard>
-        {rows.length === 0 ? <Empty title="No leave requests">{status ? 'Nothing with this status.' : 'Requests you can see will appear here.'}</Empty> : (
+        {rows.length === 0 ? <Empty title="No leave requests">{status ? 'Nothing with this status.' : 'Requests you can see will appear here.'}</Empty> : (<>
+          <ul className="divide-y divide-line sm:hidden">
+            {rows.map((r) => {
+              const l = r.leave;
+              const n = daysBetween(l.fromDate, l.toDate) + 1;
+              const who = r.studentName ?? r.staffName ?? '—';
+              const dates = l.fromDate === l.toDate ? formatDate(l.fromDate) : `${formatDate(l.fromDate)} – ${formatDate(l.toDate)}`;
+              return (
+                <li key={l.id} className="space-y-2 px-4 py-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-medium text-ink">{who}</p>
+                      <p className="text-[12px] text-muted">{l.studentId ? `Student${r.className ? ` · ${className({ name: r.className, section: r.section ?? '' })}` : ''}` : 'Staff'}</p>
+                    </div>
+                    <LeaveStatusBadge status={l.status} />
+                  </div>
+                  <p className="text-[13px] text-ink">{dates} <span className="text-muted">· {n} day{n === 1 ? '' : 's'} · {LEAVE_TYPE_LABEL[l.leaveType]}</span></p>
+                  <p className="text-[13px] text-muted">{l.reason}</p>
+                  {l.reviewNote && <p className="text-[12px] text-faint">Note: {l.reviewNote}</p>}
+                  {l.reviewedAt && <p className="text-[11.5px] text-muted">{l.status === 'approved' ? 'Approved' : 'Decided'} by {r.reviewedByName} · {formatDateTime(l.reviewedAt)}</p>}
+                  {r.canDecide ? <ReviewLeaveDialog id={l.id} who={who} dates={dates} />
+                    : r.canCancel ? <ConfirmButton action={cancelLeaveAction} fields={{ id: l.id }} label="Withdraw" title="Withdraw this request?" body="It will be marked as cancelled." confirmLabel="Withdraw" danger /> : null}
+                </li>
+              );
+            })}
+          </ul>
+          <div className="hidden sm:block">
           <table className="table">
             <thead><tr><th>Who</th><th>Dates</th><th>Type</th><th>Reason</th><th>Status</th><th /></tr></thead>
             <tbody>{rows.map((r) => {
@@ -68,7 +94,8 @@ export default async function LeavesPage({ searchParams }: { searchParams: Promi
               );
             })}</tbody>
           </table>
-        )}
+          </div>
+        </>)}
       </TableCard>
       {isManager(actor) && <p className="mt-3 text-[12.5px] text-muted">Student leave can be decided by the class teacher, principal or admin. Staff leave by the principal or admin.</p>}
     </>

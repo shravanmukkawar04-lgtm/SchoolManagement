@@ -37,7 +37,7 @@ export function Register({ classId, date, rows, readOnly }: { classId: number; d
       <input type="hidden" name="date" value={date} />
       <input type="hidden" name="entries" value={entries} />
       <div className="overflow-hidden rounded-lg border border-line bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-muted">
             {OPTIONS.map((o) => <span key={o.value}>{o.label} <span className="num font-medium text-ink">{counts[o.value]}</span></span>)}
             <span>Unmarked <span className={clsx('num font-medium', counts.none ? 'text-[#d93036]' : 'text-ink')}>{counts.none}</span></span>
@@ -53,7 +53,7 @@ export function Register({ classId, date, rows, readOnly }: { classId: number; d
           {rows.map((r) => {
             const v = state.get(r.id)!;
             return (
-              <li key={r.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-2.5">
+              <li key={r.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-5 sm:py-2.5">
                 <span className="num w-7 text-[12.5px] text-muted">{r.rollNo ?? '—'}</span>
                 <span className="flex min-w-[180px] flex-1 items-center gap-2.5">
                   <Avatar name={r.name} size="sm" />
@@ -62,24 +62,24 @@ export function Register({ classId, date, rows, readOnly }: { classId: number; d
                     {r.onLeave && <span className="block text-[11.5px] text-[#6938ef]">On approved leave</span>}
                   </span>
                 </span>
-                <div role="radiogroup" aria-label={`Status for ${r.name}`} className="flex gap-1">
+                <div role="radiogroup" aria-label={`Status for ${r.name}`} className="grid w-full grid-cols-5 gap-1 sm:flex sm:w-auto">
                   {OPTIONS.map((o) => (
                     <button key={o.value} type="button" role="radio" aria-checked={v.status === o.value} title={o.label} disabled={readOnly}
                       onClick={() => set(r.id, { status: o.value })}
-                      className={clsx('h-8 min-w-9 rounded-md border px-2 text-[12.5px] font-medium transition-colors',
+                      className={clsx('h-10 min-w-9 rounded-md border px-2 text-[13px] font-medium transition-colors sm:h-8 sm:text-[12.5px]',
                         v.status === o.value ? o.on : 'border-line bg-white text-muted hover:border-line-strong hover:text-ink')}>
                       {o.short}
                     </button>
                   ))}
                 </div>
                 <input value={v.remark} onChange={(e) => set(r.id, { remark: e.target.value })} disabled={readOnly} placeholder="Remark"
-                  aria-label={`Remark for ${r.name}`} maxLength={200} className="input h-8 w-full text-[13px] sm:w-44" />
+                  aria-label={`Remark for ${r.name}`} maxLength={200} className="input h-9 w-full text-[13px] sm:h-8 sm:w-44" />
               </li>
             );
           })}
         </ul>
         {!readOnly && (
-          <div className="flex items-center justify-between gap-3 border-t border-line bg-canvas px-5 py-3">
+          <div className="pb-safe sticky bottom-0 z-[5] flex items-center justify-between gap-3 border-t border-line bg-canvas/95 px-4 py-3 backdrop-blur sm:static sm:px-5">
             <p className="text-[12.5px] text-muted">{counts.none ? `${counts.none} student${counts.none === 1 ? '' : 's'} still unmarked` : 'All students marked'}</p>
             <Submit pendingText="Saving…">Save attendance</Submit>
           </div>

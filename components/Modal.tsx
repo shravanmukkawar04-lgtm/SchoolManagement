@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import clsx from 'clsx';
 import { btnClass, type BtnVariant } from './btn';
@@ -16,7 +17,7 @@ export function Modal({ title, subtitle, onClose, children, wide }: { title: str
     document.body.style.overflow = 'hidden';
     return () => { window.removeEventListener('keydown', k); document.body.style.overflow = prev; };
   }, [onClose]);
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4"
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div role="dialog" aria-modal="true" aria-label={title}
@@ -30,13 +31,14 @@ export function Modal({ title, subtitle, onClose, children, wide }: { title: str
         </header>
         <div className="overflow-y-auto px-6 pb-6 pt-3">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
 /** Buttons pinned to the bottom of the dialog. */
 export function ModalFooter({ children }: { children: React.ReactNode }) {
-  return <div className="sticky -bottom-6 -mx-6 -mb-6 mt-6 flex justify-end gap-2 border-t border-line bg-canvas px-6 py-3.5">{children}</div>;
+  return <div className="pb-safe sticky -bottom-6 -mx-6 -mb-6 mt-6 flex justify-end gap-2 border-t border-line bg-canvas px-6 pt-3.5 [padding-bottom:max(14px,env(safe-area-inset-bottom))]">{children}</div>;
 }
 
 /**

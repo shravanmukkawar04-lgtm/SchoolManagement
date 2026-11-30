@@ -84,7 +84,7 @@ export default async function TimetablePage({ searchParams }: { searchParams: Pr
       <Header manager={manager} tab="class" />
       <FilterBar>
         <FilterSelect name="class" defaultValue={String(classId)} all="Choose a class" options={classOpts} />
-        {manager && <span className="text-[12.5px] text-muted">Click a cell to set the subject and teacher. A teacher cannot be in two classes at once.</span>}
+        {manager && <span className="text-[12.5px] text-muted">Click or tap a slot to set the subject and teacher. A teacher cannot be in two classes at once.</span>}
       </FilterBar>
       <Card padded={false}>
         <TimetableGrid periods={periods} entries={entries} mode="class" days={days}
